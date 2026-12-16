@@ -4,7 +4,7 @@ def solve(n, arr):
     odds = sorted({i for i in arr if i & 1})
     for grp in (evens, odds):
         for i in range(1, len(grp)):
-            min_pair = min(min_pair, abs(grp[i] - grp[i - 1]))
+            min_pair = min(min_pair, grp[i] - grp[i - 1])
     # for i in range(1, n):
     #     for j in range(i):
     #         if arr[i] == arr[j] or (arr[j] - arr[i]) & 1:

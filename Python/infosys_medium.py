@@ -1,12 +1,12 @@
 import heapq
 def solve(l, k, arr):
     max_sum = float('-inf')
+    base_out_heap = [(-arr[i], i) for i in range(l)]
+    heapq.heapify(base_out_heap)
     for i in range(l):
         in_heap = []
         curr_sum = 0
-        heapq.heapify(in_heap)
-        out_heap = [(-arr[idx], idx) for idx in range(l)]
-        heapq.heapify(out_heap)
+        out_heap = base_out_heap[:]
         for j in range(i, l):
             gain = 0
             saved_in, saved_out = [], []
@@ -17,15 +17,14 @@ def solve(l, k, arr):
                     heapq.heappop(out_heap)
                 if not in_heap or not out_heap:
                     break
+                if -out_heap[0][0] <= in_heap[0]:
+                    break
                 worst_in = heapq.heappop(in_heap)
                 neg_best_out, idx = heapq.heappop(out_heap)
                 saved_in.append(worst_in)
                 saved_out.append((neg_best_out, idx))
                 best_out = -neg_best_out
-                if best_out > worst_in:
-                    gain += best_out - worst_in
-                else:
-                    break
+                gain += best_out - worst_in
             for t in saved_in:
                 heapq.heappush(in_heap, t)
             for t in saved_out:
