@@ -67,7 +67,7 @@ if __name__ == "__main__":
     empty_trie = BannedWordsTrie([])
 
     test_cases = [
-		# (password, banned_words, expected_output, descript      ion)
+		# (password, banned_words, expected_output, description)
         ("StrongP@ss1", banned_trie, True, "1. Valid standard password"),
         ("Abc!1234", banned_trie, True, "2. Exact minimum length (8)"),
         ("A1!a" * 8, banned_trie, True, "3. Exact maximum length (32)"),
